@@ -1,0 +1,72 @@
+spring:
+  application:
+    name: userservice
+
+  profiles:
+    active: dev   # 👈 set active profile
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3306/db_example
+    username: springuser
+    password: ThePassword
+    driver-class-name: com.mysql.jdbc.Driver
+
+    # Example: multiple datasources
+    ds1:
+      url: jdbc:mysql://localhost:3306/db1
+      username: root
+      password: password
+      driver-class-name: com.mysql.cj.jdbc.Driver
+
+    ds2:
+      url: jdbc:postgresql://localhost:5432/db2
+      username: postgres
+      password: password
+      driver-class-name: org.postgresql.Driver
+
+  kafka:
+    bootstrap-servers: ${KAFKA_URL:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: group_id
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+server:
+  port: 8082
+
+logging:
+  level:
+    com.poc.banking.UserService.service: DEBUG
+    org.apache.kafka: OFF
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+jwt:
+  signing:
+    key:
+      secret: mySecret
+  token:
+    expiration:
+      in:
+        seconds: 500000
+  http:
+    request:
+      header: Authorization
+  algorithm: HS512
+
+# External service URLs
+COORDINAOR_SERICE_URL: http://localhost:8089
